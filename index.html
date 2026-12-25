@@ -3,251 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
-<title>瑞腾资源库 · 半公益免费分享｜每日更新·分类检索·投稿与赞助原作者</title>
-<style>
-  :root{
-    --blue:#2563eb;
-    --blue-deep:#1d4ed8;
-    --cyan:#06b6d4;
-    --green:#10b981;
-    --orange:#f59e0b;
-    --bg:#f4f8ff;
-    --card:#ffffff;
-    --border:#e2ecfb;
-    --text:#0f172a;
-    --muted:#64748b;
-    --soft:#eff6ff;
-  }
-  *{box-sizing:border-box;margin:0;padding:0}
-  html{scroll-behavior:smooth}
-  body{
-    font-family:"Microsoft YaHei","PingFang SC","Noto Sans SC",sans-serif;
-    background:
-      radial-gradient(circle at 10% 0%,#e0f2fe 0,transparent 32%),
-      radial-gradient(circle at 90% 6%,#ede9fe 0,transparent 28%),
-      var(--bg);
-    color:var(--text);line-height:1.6;padding-bottom:80px;
-  }
-  a{color:inherit}
-  button{font-family:inherit}
-
-  /* 导航 */
-  .navbar{
-    position:sticky;top:0;z-index:50;
-    background:rgba(255,255,255,.9);backdrop-filter:blur(12px);
-    border-bottom:1px solid var(--border);
-  }
-  .nav-inner{
-    max-width:1260px;margin:0 auto;padding:12px 18px;
-    display:flex;align-items:center;justify-content:space-between;gap:16px;
-  }
-  .brand{display:flex;align-items:center;gap:10px;font-weight:900;font-size:19px;white-space:nowrap}
-  .brand-logo{
-    width:36px;height:36px;border-radius:11px;color:#fff;
-    background:linear-gradient(135deg,var(--blue),var(--cyan));
-    display:flex;align-items:center;justify-content:center;font-weight:900;
-    box-shadow:0 6px 16px rgba(37,99,235,.25);
-  }
-  .brand small{display:block;font-size:11px;color:var(--muted);font-weight:500;line-height:1.2}
-  .nav-links{display:flex;gap:20px;font-size:14px;font-weight:700;color:#475569}
-  .nav-links a{text-decoration:none}
-  .nav-links a:hover{color:var(--blue)}
-  .nav-actions{display:flex;gap:8px}
-  .btn{
-    border:none;cursor:pointer;border-radius:10px;font-weight:800;font-size:13px;
-    padding:9px 14px;transition:.18s;
-  }
-  .btn-primary{background:linear-gradient(135deg,var(--blue),var(--blue-deep));color:#fff;box-shadow:0 6px 16px rgba(37,99,235,.22)}
-  .btn-light{background:#eff6ff;color:var(--blue);border:1px solid #bfdbfe}
-  .btn-light:hover{background:#dbeafe}
-  @media(max-width:900px){.nav-links{display:none}.nav-actions .btn-light{display:none}}
-
-  /* 首屏 */
-  .hero{max-width:1260px;margin:0 auto;padding:40px 18px 14px;text-align:center}
-  .hero-pill{
-    display:inline-block;background:#e0f2fe;color:#0369a1;
-    font-size:12px;font-weight:800;padding:5px 14px;border-radius:999px;margin-bottom:12px;
-  }
-  .hero h1{font-size:35px;font-weight:900;line-height:1.25}
-  .hero h1 span{background:linear-gradient(90deg,var(--blue),var(--cyan));-webkit-background-clip:text;background-clip:text;color:transparent}
-  .hero p{color:var(--muted);font-size:14px;margin-top:10px}
-  .search-wrap{max-width:620px;margin:20px auto 0;position:relative}
-  .search-wrap input{
-    width:100%;border:1px solid var(--border);outline:none;background:#fff;
-    border-radius:999px;padding:14px 20px 14px 44px;font-size:15px;
-    box-shadow:0 10px 26px rgba(37,99,235,.09);
-  }
-  .search-wrap input:focus{border-color:var(--blue)}
-  .search-icon{position:absolute;left:17px;top:12px;color:#94a3b8}
-
-  /* 公告条 */
-  .notice-bar{max-width:1260px;margin:14px auto 0;padding:0 18px}
-  .notice-inner{
-    background:linear-gradient(90deg,#eff6ff,#ecfeff);
-    border:1px solid #bfdbfe;border-radius:14px;padding:11px 16px;
-    display:flex;align-items:center;justify-content:space-between;gap:12px;
-    font-size:13px;color:#1e3a8a;
-  }
-  .notice-inner strong{color:var(--blue-deep)}
-  .notice-more{
-    border:1px solid #bfdbfe;background:#fff;color:var(--blue);
-    font-weight:800;font-size:12px;padding:6px 11px;border-radius:8px;cursor:pointer;white-space:nowrap;
-  }
-
-  /* 主体布局 */
-  .layout{
-    max-width:1260px;margin:0 auto;padding:18px;
-    display:grid;grid-template-columns:1fr 320px;gap:22px;align-items:start;
-  }
-  @media(max-width:980px){.layout{grid-template-columns:1fr}.sidebar{order:-1}}
-
-  /* 每日更新独立板块 */
-  .daily-panel{
-    background:#fff;border:1px solid var(--border);border-radius:17px;
-    padding:16px 18px;margin-bottom:18px;box-shadow:0 6px 18px rgba(37,99,235,.04);
-  }
-  .daily-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
-  .daily-head h2{font-size:18px;font-weight:900}
-  .daily-head span{font-size:12px;color:var(--muted)}
-  .daily-dates{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;margin-bottom:12px}
-  .date-chip{
-    border:1px solid var(--border);background:#f8fbff;color:#334155;
-    padding:6px 12px;border-radius:8px;font-size:12px;font-weight:800;cursor:pointer;white-space:nowrap;
-  }
-  .date-chip.active{background:var(--blue);color:#fff;border-color:var(--blue)}
-  .daily-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 16px}
-  @media(max-width:720px){.daily-list{grid-template-columns:1fr}}
-  .daily-link{
-    display:flex;align-items:flex-start;gap:8px;text-decoration:none;
-    color:var(--blue);font-size:14px;font-weight:700;padding:4px 0;
-  }
-  .daily-link:hover{text-decoration:underline;color:var(--blue-deep)}
-  .daily-link i{font-style:normal;color:#94a3b8;font-weight:500;font-size:12px;flex-shrink:0;padding-top:2px}
-
-  /* 分类与筛选 */
-  .filter-box{
-    background:#fff;border:1px solid var(--border);border-radius:17px;
-    padding:16px;margin-bottom:18px;box-shadow:0 6px 18px rgba(37,99,235,.04);
-  }
-  .section-title{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
-  .section-title h2{font-size:18px;font-weight:900}
-  .result-count{font-size:12px;color:var(--muted)}
-  .cat-grid{display:flex;flex-wrap:wrap;gap:8px}
-  .cat-chip{
-    border:1px solid transparent;background:#eef5ff;color:#334155;
-    padding:7px 12px;border-radius:9px;font-size:13px;font-weight:700;cursor:pointer;
-    display:inline-flex;align-items:center;gap:6px;transition:.16s;
-  }
-  .cat-chip small{font-size:11px;font-weight:600;color:#64748b}
-  .cat-chip:hover{border-color:#bfdbfe;background:#fff}
-  .cat-chip.active{background:linear-gradient(135deg,var(--blue),var(--cyan));color:#fff}
-  .cat-chip.active small{color:#e0f2fe}
-
-  /* 卡片 */
-  .card-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-  @media(max-width:720px){.card-grid{grid-template-columns:1fr}}
-  .card{
-    background:#fff;border:1px solid var(--border);border-radius:17px;
-    padding:15px;position:relative;display:flex;flex-direction:column;gap:10px;
-    transition:.2s;overflow:hidden;
-  }
-  .card:hover{transform:translateY(-3px);border-color:#bfdbfe;box-shadow:0 14px 30px rgba(37,99,235,.11)}
-  .card-badge{
-    position:absolute;left:0;top:0;font-size:11px;font-weight:900;
-    padding:4px 10px;border-radius:0 0 12px 0;
-    background:linear-gradient(135deg,#fff7ed,#ffedd5);color:#c2410c;
-  }
-  .card-top{display:flex;gap:11px;align-items:flex-start;margin-top:4px}
-  .card-icon{
-    width:44px;height:44px;border-radius:12px;flex-shrink:0;
-    display:flex;align-items:center;justify-content:center;font-size:20px;color:#fff;
-    background:linear-gradient(135deg,#3b82f6,#06b6d4);
-  }
-  .card-icon.green{background:linear-gradient(135deg,#10b981,#059669)}
-  .card-icon.purple{background:linear-gradient(135deg,#8b5cf6,#6366f1)}
-  .card-icon.orange{background:linear-gradient(135deg,#f59e0b,#f97316)}
-  .card-title{font-size:15.5px;font-weight:900;line-height:1.4;color:#0f172a}
-  .card-meta{font-size:11.5px;color:var(--muted);margin-top:3px}
-  .card-desc{
-    background:#f7faff;border:1px solid #edf4ff;border-radius:10px;
-    padding:9px 11px;font-size:12.5px;color:#475569;line-height:1.6;flex:1;
-  }
-  .tag-row{display:flex;flex-wrap:wrap;gap:5px}
-  .tag{font-size:11px;background:#eef5ff;color:#2563eb;padding:2px 7px;border-radius:6px;font-weight:700}
-  .card-foot{
-    display:flex;align-items:center;justify-content:space-between;gap:8px;
-    padding-top:7px;border-top:1px dashed #e2e8f0;font-size:11.5px;color:var(--muted);
-  }
-  .tier-tag{padding:2px 8px;border-radius:6px;font-weight:800;font-size:11px;white-space:nowrap}
-  .t-direct{background:#eff6ff;color:var(--blue)}
-  .t-task{background:#ecfdf5;color:#047857}
-  .t-original{background:#fff7ed;color:#c2410c}
-  .card-actions{display:flex;gap:8px;justify-content:flex-end}
-  .mini-btn{
-    border:1px solid #bfdbfe;background:#fff;color:var(--blue);
-    padding:6px 11px;border-radius:8px;font-size:12px;font-weight:800;cursor:pointer;
-  }
-  .mini-btn:hover{background:var(--blue);color:#fff}
-  .mini-btn.ghost{border-color:#e2e8f0;color:#475569}
-  .mini-btn.ghost:hover{background:#f1f5f9;color:#0f172a}
-
-  /* 侧栏 */
-  .sidebar{display:flex;flex-direction:column;gap:16px}
-  .side-card{background:#fff;border:1px solid var(--border);border-radius:17px;padding:16px;box-shadow:0 6px 18px rgba(37,99,235,.04)}
-  .side-card h3{font-size:15px;font-weight:900;margin-bottom:9px}
-  .side-desc{font-size:12.5px;color:var(--muted);line-height:1.7}
-  .wechat-cta{
-    margin-top:11px;width:100%;border:none;cursor:pointer;
-    background:linear-gradient(135deg,var(--blue),var(--cyan));color:#fff;
-    padding:11px;border-radius:11px;font-weight:800;font-size:14px;
-  }
-  .side-list{display:flex;flex-direction:column;gap:8px;margin-top:6px}
-  .side-item{
-    display:flex;align-items:center;gap:9px;font-size:13px;font-weight:700;color:#334155;
-    background:#f8fbff;border:1px solid #edf4ff;padding:8px 10px;border-radius:10px;cursor:pointer;
-  }
-  .side-item:hover{border-color:#bfdbfe;color:var(--blue)}
-  .safe-box{background:linear-gradient(135deg,#fffbeb,#fff7ed);border-color:#fde68a}
-  .safe-box h3{color:#b45309}
-
-  /* 悬浮按钮 */
-  .float-btn{
-    position:fixed;right:18px;bottom:22px;z-index:45;border:none;cursor:pointer;
-    background:linear-gradient(135deg,var(--blue),var(--cyan));color:#fff;
-    padding:12px 18px;border-radius:999px;font-weight:800;font-size:14px;
-    box-shadow:0 10px 26px rgba(37,99,235,.35);
-  }
-
-  /* 弹窗 */
-  .modal-mask{position:fixed;inset:0;z-index:100;background:rgba(15,23,42,.48);display:none;align-items:center;justify-content:center;padding:16px}
-  .modal-mask.show{display:flex}
-  .modal{
-    background:#fff;width:100%;max-width:600px;max-height:88vh;overflow:auto;
-    border-radius:18px;padding:22px;position:relative;box-shadow:0 24px 60px rgba(15,23,42,.25);
-  }
-  .modal-close{position:absolute;right:14px;top:10px;border:none;background:none;font-size:23px;color:#94a3b8;cursor:pointer}
-  .modal h3{font-size:19px;font-weight:900;margin-bottom:10px;padding-right:24px}
-  .modal p,.modal li{font-size:13.5px;color:#475569;line-height:1.75}
-  .modal ul{padding-left:18px;margin:8px 0}
-  .warn-box{margin:10px 0;padding:11px 13px;border-radius:11px;background:#fff7ed;border:1px solid #fed7aa;color:#9a3412;font-size:13px;line-height:1.65}
-  .detail-block{background:#f8fbff;border:1px solid #e6f0ff;border-radius:12px;padding:12px;margin:10px 0}
-  .detail-block b{color:#0f172a}
-  .author-box{display:flex;gap:14px;align-items:flex-start;flex-wrap:wrap}
-  .author-info{flex:1;min-width:220px}
-  .tip-img{width:150px;height:150px;object-fit:contain;border:1px solid #dbeafe;border-radius:12px;background:#fff;padding:6px;display:block;margin-top:6px}
-  .tip-placeholder{
-    width:150px;height:150px;border:2px dashed #93c5fd;border-radius:12px;
-    background:#eff6ff;color:#2563eb;display:flex;align-items:center;justify-content:center;
-    text-align:center;font-size:12px;padding:10px;line-height:1.5;margin-top:6px;
-  }
-  .modal-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
-  .m-btn{flex:1;min-width:130px;padding:10px 14px;border-radius:11px;border:none;font-weight:800;font-size:14px;cursor:pointer}
-  .m-btn-light{background:#f1f5f9;color:#334155}
-  .m-btn-primary{background:var(--blue);color:#fff}
-  .link-line{display:flex;gap:8px;align-items:center;margin-top:8px}
-  .link-line input{flex:1;border:1px solid var(--border);border-radius:9px;padding:8px 10px;font-size:12px;color:#334155;background:#fff}
-  .footer{max-width:1260px;margin:10px auto 0;padding:10px 18px 30px;text-align:center;font-size:12px;color:#94a3b8;line-height:1.8}
-</style>
+<meta name="description" content="">
+<title>瑞腾资源库</title>
+<link rel="stylesheet" href="./styles.css">
 </head>
 <body>
 
@@ -255,36 +13,36 @@
   <div class="nav-inner">
     <div class="brand">
       <div class="brand-logo">瑞</div>
-      <div>瑞腾资源库<small>ruiten.top · 半公益开源分享</small></div>
+      <div><span id="brandName"></span><small id="brandSub"></small></div>
     </div>
     <nav class="nav-links">
       <a href="#top">首页</a>
       <a href="#daily">每日更新</a>
       <a href="#projects">分类检索</a>
-      <a href="#" onclick="openSubmit();return false;">投稿 / 赞助原作者</a>
-      <a href="#" onclick="openNotice();return false;">公益公告</a>
+      <a href="#" data-action="open-submit">投稿 / 赞助原作者</a>
+      <a href="#" data-action="open-notice">公益公告</a>
     </nav>
     <div class="nav-actions">
-      <button class="btn btn-light" onclick="openSubmit()">投稿资源</button>
-      <button class="btn btn-primary" onclick="openWechat()">加企微进群</button>
+      <button type="button" class="btn btn-light" data-action="open-submit">投稿资源</button>
+      <button type="button" class="btn btn-primary" data-action="open-wechat">加企微进群</button>
     </div>
   </div>
 </header>
 
 <section class="hero" id="top">
-  <div class="hero-pill">✨ 半公益 · 每日更新 · 分类检索 · 支持投稿</div>
-  <h1>瑞腾资源库：<span>找资料更快、更准</span></h1>
-  <p>小初高 / 大学 / 考研 / 考公 / 教资 / 办公 / 软件 / 脚本 / 代码 / 游戏 / 网站 / 工具 / 网赚 / 原创</p>
+  <div class="hero-pill" id="heroPill"></div>
+  <h1 id="heroTitle"></h1>
+  <p id="heroTagline"></p>
   <div class="search-wrap">
     <span class="search-icon">🔍</span>
-    <input id="searchInput" type="text" placeholder="搜索标题、分类、标签、原作者，例如：考研、AI、脚本、办公...">
+    <input id="searchInput" type="text" placeholder="">
   </div>
 </section>
 
 <div class="notice-bar">
   <div class="notice-inner">
-    <div>📢 <strong>瑞腾半公益公告：</strong>本站免费开源分享搜集资源，维系靠正规网盘拉新与大厂广告；网盘内如有收费/外跳请勿点击，谨防受骗。</div>
-    <button class="notice-more" onclick="openNotice()">查看完整公告</button>
+    <div>📢 <strong id="noticeBarTitle"></strong><span id="noticeBarText"></span></div>
+    <button type="button" class="notice-more" data-action="open-notice">查看完整公告</button>
   </div>
 </div>
 
@@ -316,24 +74,18 @@
     <div class="side-card">
       <h3>💬 瑞腾企微 · 专属群</h3>
       <p class="side-desc">加瑞腾客服企业微信，备注“资源”，拉你进每日更新群；任务免费资源、投稿审核与失效反馈都在群内处理。</p>
-      <button class="wechat-cta" onclick="openWechat()">加企微 · 进专属群</button>
+      <button type="button" class="wechat-cta" data-action="open-wechat">加企微 · 进专属群</button>
     </div>
 
     <div class="side-card">
       <h3>📝 投稿与原作者赞助</h3>
       <p class="side-desc">欢迎投稿优质资源，可标注原作者、来源网站、联系方式或赞赏码；用户觉得好可自愿赞助原作者，本站不经手资金。</p>
-      <button class="wechat-cta" style="background:linear-gradient(135deg,#10b981,#059669)" onclick="openSubmit()">查看投稿规范</button>
+      <button type="button" class="wechat-cta" style="background:linear-gradient(135deg,#10b981,#059669)" data-action="open-submit">查看投稿规范</button>
     </div>
 
     <div class="side-card">
       <h3>🔥 常用分类快捷入口</h3>
-      <div class="side-list">
-        <div class="side-item" onclick="quickCat('小初高资料')">🎒 小初高资料</div>
-        <div class="side-item" onclick="quickCat('考研资料')">📖 考研资料</div>
-        <div class="side-item" onclick="quickCat('电脑办公资料')">💻 电脑办公资料</div>
-        <div class="side-item" onclick="quickCat('网赚类')">💰 网赚类</div>
-        <div class="side-item" onclick="quickCat('本站独家原创类')">🚀 本站独家原创类</div>
-      </div>
+      <div class="side-list" id="quickCategories"></div>
     </div>
 
     <div class="side-card safe-box">
@@ -344,449 +96,37 @@
 </div>
 
 <div class="footer">
-  瑞腾资源库（ruiten.top）· 半公益免费开源分享 · 仅用于学习交流与正规网盘拉新推广<br>
-  投稿内容需合法合规、无侵权；如遇异常收费信息请及时在专属群反馈。
+  <span id="footerLine1"></span><br>
+  <span id="footerLine2"></span>
 </div>
 
-<button class="float-btn" onclick="openWechat()">💬 加企微进群</button>
+<button type="button" class="float-btn" data-action="open-wechat">💬 加企微进群</button>
 
 <!-- 公告弹窗 -->
-<div class="modal-mask" id="noticeModal">
+<div class="modal-mask" id="noticeModal" role="dialog" aria-modal="true" aria-labelledby="noticeTitle">
   <div class="modal">
-    <button class="modal-close" onclick="closeNotice()">×</button>
-    <h3>📢 瑞腾资源库 · 半公益公告</h3>
-    <p>欢迎来到瑞腾半公益资源站：</p>
-    <ul>
-      <li>我们是<strong>半公益性质的网站</strong>，外面能看到的、我们能搜集到的资源基本都会放上来，免费开源给大家。</li>
-      <li>本站维系资金全靠<strong>网盘拉新和大厂的广告费</strong>。</li>
-      <li>如果在网盘内容里看到任何<strong>收费或者跳转其他网站</strong>的内容，请不要随意点击，谨防上当受骗。</li>
-      <li>本站部分非免费项目，<strong>仅需大家下载某个大厂的正规软件就可以免费获取</strong>。</li>
-      <li>欢迎投稿，投稿可保留原作者署名、来源和联系方式/赞赏码；赞赏原作者完全自愿，本站不参与资金往来。</li>
-    </ul>
-    <div class="warn-box">⚠️ 请认准瑞腾公告与企微专属群，不要轻信网盘文件内夹带的陌生收款码或外站链接。</div>
+    <button type="button" class="modal-close" data-action="close-notice" aria-label="关闭公告">×</button>
+    <h3 id="noticeTitle"></h3>
+    <p id="noticeIntro"></p>
+    <ul id="noticeList"></ul>
+    <div class="warn-box" id="noticeWarn"></div>
     <div class="modal-actions">
-      <button class="m-btn m-btn-light" onclick="closeNotice()">我知道了</button>
-      <button class="m-btn m-btn-primary" onclick="hideNotice24h()">24小时内不再提示</button>
+      <button type="button" class="m-btn m-btn-light" data-action="close-notice">我知道了</button>
+      <button type="button" class="m-btn m-btn-primary" data-action="hide-notice-24h">24小时内不再提示</button>
     </div>
   </div>
 </div>
 
 <!-- 通用详情/投稿/企微弹窗 -->
-<div class="modal-mask" id="infoModal">
+<div class="modal-mask" id="infoModal" role="dialog" aria-modal="true" aria-labelledby="infoTitle">
   <div class="modal">
-    <button class="modal-close" onclick="closeInfo()">×</button>
+    <button type="button" class="modal-close" data-action="close-info" aria-label="关闭弹窗">×</button>
     <h3 id="infoTitle"></h3>
     <div id="infoBody"></div>
   </div>
 </div>
 
-<script>
-  /* =========================================================
-     1. 全局配置：把你的企微二维码、投稿表单/邮箱填这里
-     ========================================================= */
-  const CONFIG = {
-    wechatQr: "",                 // 例："./wecom.png"
-    wechatTip: "请添加瑞腾客服企业微信，备注：资源 / 投稿，拉你进每日更新与投稿交流群。",
-    submitFormUrl: "",            // 可选：腾讯文档/金数据/问卷星投稿链接
-    submitEmail: "your@email.com" // 可选：投稿邮箱
-  };
-
-  /* =========================================================
-     2. 15 个分类
-     ========================================================= */
-  const CATEGORIES = [
-    "小初高资料","大学资料","考研资料","考公资料","教资资料",
-    "电脑办公资料","软件类","脚本类","资源类","代码类",
-    "游戏类","网站类","工具类","网赚类","本站独家原创类"
-  ];
-
-  /* =========================================================
-     3. 资源数据：每天更新只需在最前面加一条
-        tier:
-          direct   -> 免费直链
-          task     -> 下载大厂正规软件免费获取
-          original -> 本站独家/原创/群内
-        authorTipImg -> 原作者赞赏码图片（没有就留空）
-     ========================================================= */
-  const resources = [
-    {
-      id: "r001",
-      title: "AI写作通关秘籍，从零到精通",
-      category: "电脑办公资料",
-      tags: ["AI","写作","办公效率"],
-      icon: "🤖",
-      iconClass: "purple",
-      badge: "推荐",
-      desc: "适合小白提升学习与办公效率，免费资料直接转存学习。",
-      date: "2026-12-16",
-      tier: "direct",
-      link: "https://pan.quark.cn/s/551f91bd29f3",
-      submitter: "瑞腾整理",
-      authorName: "原作者A",
-      authorSource: "来源：公开网络整理",
-      authorContact: "微信：author_a（示例）",
-      authorTipImg: "", // 例如 "./tips/author_a.png"
-      authorTipText: "觉得资料有帮助，可自愿扫码赞助原作者（本站不经手资金）。"
-    },
-    {
-      id: "r002",
-      title: "绘本故事2000+精选大全，一天一个启蒙小故事",
-      category: "小初高资料",
-      tags: ["绘本","启蒙","少儿"],
-      icon: "📚",
-      iconClass: "",
-      badge: "推荐",
-      desc: "少儿启蒙、亲子阅读资料合集，直接保存网盘。",
-      date: "2026-12-16",
-      tier: "direct",
-      link: "https://pan.quark.cn/s/9aea8f7e9a92",
-      submitter: "瑞腾整理",
-      authorName: "未标注",
-      authorSource: "",
-      authorContact: "",
-      authorTipImg: "",
-      authorTipText: ""
-    },
-    {
-      id: "r003",
-      title: "电脑维修教程合集",
-      category: "电脑办公资料",
-      tags: ["电脑维修","技能"],
-      icon: "🛠️",
-      iconClass: "green",
-      badge: "",
-      desc: "常见电脑故障排查与办公效率技巧。",
-      date: "2026-12-15",
-      tier: "direct",
-      link: "https://pan.quark.cn/s/d74dd3435e1d",
-      submitter: "热心网友投稿",
-      authorName: "维修老王",
-      authorSource: "来源：B站 @维修老王（示例）",
-      authorContact: "QQ：123456（示例）",
-      authorTipImg: "",
-      authorTipText: "如果觉得好用，可联系原作者或自愿赞助。"
-    },
-    {
-      id: "r004",
-      title: "网盘拉新资料包：正规分享流程与素材",
-      category: "网赚类",
-      tags: ["网盘拉新","正规推广"],
-      icon: "☁️",
-      iconClass: "green",
-      badge: "任务免费",
-      desc: "按指引下载大厂正规软件，即可免费进群领取拉新流程与素材包。",
-      date: "2026-12-16",
-      tier: "task",
-      link: "",
-      submitter: "瑞腾整理",
-      authorName: "瑞腾",
-      authorSource: "本站整理",
-      authorContact: "加企微进群",
-      authorTipImg: "",
-      authorTipText: ""
-    },
-    {
-      id: "r005",
-      title: "独家原创项目：资料整理与合规私域运营 SOP",
-      category: "本站独家原创类",
-      tags: ["原创","SOP","私域"],
-      icon: "🚀",
-      iconClass: "orange",
-      badge: "原创",
-      desc: "原创整理的项目流程，仅需完成正规软件任务或进专属群免费获取说明。",
-      date: "2026-12-16",
-      tier: "original",
-      link: "",
-      submitter: "瑞腾原创",
-      authorName: "瑞腾",
-      authorSource: "本站独家原创",
-      authorContact: "加企微进群",
-      authorTipImg: "",
-      authorTipText: ""
-    }
-  ];
-
-  let curCat = "全部";
-  let keyword = "";
-  let curDate = "";
-
-  const catGrid = document.getElementById("catGrid");
-  const cardGrid = document.getElementById("cardGrid");
-  const resultCount = document.getElementById("resultCount");
-  const searchInput = document.getElementById("searchInput");
-  const dailyDates = document.getElementById("dailyDates");
-  const dailyList = document.getElementById("dailyList");
-
-  function tierLabel(t){
-    if(t === "direct") return '<span class="tier-tag t-direct">免费直链</span>';
-    if(t === "task") return '<span class="tier-tag t-task">软件任务免费</span>';
-    return '<span class="tier-tag t-original">原创/群内</span>';
-  }
-
-  function renderCategories(){
-    const counts = {};
-    resources.forEach(r => counts[r.category] = (counts[r.category] || 0) + 1);
-
-    const allBtn = `<button class="cat-chip ${curCat === "全部" ? "active" : ""}" data-cat="全部">全部分类 <small>${resources.length}</small></button>`;
-    const list = CATEGORIES.map(c => {
-      const n = counts[c] || 0;
-      return `<button class="cat-chip ${curCat === c ? "active" : ""}" data-cat="${c}">${c} <small>${n}</small></button>`;
-    }).join("");
-
-    catGrid.innerHTML = allBtn + list;
-    catGrid.querySelectorAll(".cat-chip").forEach(btn => {
-      btn.onclick = () => {
-        curCat = btn.dataset.cat;
-        renderCategories();
-        renderCards();
-      };
-    });
-  }
-
-  function filteredResources(){
-    return resources.filter(r => {
-      const okCat = curCat === "全部" || r.category === curCat;
-      const text = [r.title, r.desc, r.category, r.submitter, r.authorName, ...(r.tags || [])].join(" ").toLowerCase();
-      const okKw = !keyword || text.includes(keyword);
-      return okCat && okKw;
-    }).sort((a,b) => (b.date || "").localeCompare(a.date || ""));
-  }
-
-  function renderCards(){
-    const list = filteredResources();
-    resultCount.textContent = `共找到 ${list.length} 条资源`;
-
-    if(!list.length){
-      cardGrid.innerHTML = `<p style="grid-column:1/-1;text-align:center;color:#64748b;padding:34px 0">暂无匹配资源，可切换分类、搜索关键词，或加企微群反馈需求。</p>`;
-      return;
-    }
-
-    cardGrid.innerHTML = list.map(r => `
-      <article class="card">
-        ${r.badge ? `<div class="card-badge">${r.badge}</div>` : ""}
-        <div class="card-top">
-          <div class="card-icon ${r.iconClass || ""}">${r.icon || "📘"}</div>
-          <div>
-            <div class="card-title">${r.title}</div>
-            <div class="card-meta">${r.category} · 更新于 ${r.date}</div>
-          </div>
-        </div>
-        <div class="card-desc">${r.desc}</div>
-        <div class="tag-row">
-          ${(r.tags || []).map(t => `<span class="tag">#${t}</span>`).join("")}
-        </div>
-        <div class="card-foot">
-          <span>投稿：${r.submitter || "瑞腾整理"} · 原作者：${r.authorName || "未标注"}</span>
-          ${tierLabel(r.tier)}
-        </div>
-        <div class="card-actions">
-          <button class="mini-btn ghost" onclick="openDetail('${r.id}')">详情/作者</button>
-          <button class="mini-btn" onclick="openResource('${r.id}')">${r.tier === "direct" ? "免费保存 →" : "获取方式 →"}</button>
-        </div>
-      </article>
-    `).join("");
-  }
-
-  function renderDaily(){
-    const dates = [...new Set(resources.map(r => r.date))].sort((a,b) => b.localeCompare(a));
-    if(!curDate || !dates.includes(curDate)) curDate = dates[0] || "";
-
-    dailyDates.innerHTML = dates.map(d => `
-      <button class="date-chip ${d === curDate ? "active" : ""}" data-date="${d}">${d}</button>
-    `).join("");
-
-    dailyDates.querySelectorAll(".date-chip").forEach(btn => {
-      btn.onclick = () => {
-        curDate = btn.dataset.date;
-        renderDaily();
-      };
-    });
-
-    const todayList = resources.filter(r => r.date === curDate);
-    dailyList.innerHTML = todayList.map(r => `
-      <a class="daily-link" href="javascript:void(0)" onclick="openResource('${r.id}')">
-        <i>[${r.category}]</i>
-        <span>${r.title}</span>
-      </a>
-    `).join("");
-  }
-
-  function openResource(id){
-    const r = resources.find(x => x.id === id);
-    if(!r) return;
-
-    if(r.tier === "direct" && r.link){
-      window.open(r.link, "_blank", "noopener");
-      return;
-    }
-
-    if(r.tier === "task"){
-      showInfo(r.title, `
-        <div class="warn-box">该项目为“任务免费”：仅需下载大厂正规软件即可免费获取，不需要额外付费。</div>
-        <p>${r.desc}</p>
-        <p>获取步骤：添加瑞腾客服企业微信 → 备注“任务免费” → 按正规流程完成软件下载/注册 → 拉你进专属群领取资源。</p>
-        ${wechatBlock()}
-      `);
-      return;
-    }
-
-    showInfo(r.title, `
-      <p>${r.desc}</p>
-      <p>这是本站独家原创/群内专属项目，请添加瑞腾企业微信进专属群获取说明与领取方式。</p>
-      ${wechatBlock()}
-    `);
-  }
-
-  function openDetail(id){
-    const r = resources.find(x => x.id === id);
-    if(!r) return;
-
-    const tipHtml = r.authorTipImg
-      ? `<img class="tip-img" src="${r.authorTipImg}" alt="原作者赞赏码">`
-      : `<div class="tip-placeholder">原作者暂未提供赞赏码<br>可先通过联系方式联系</div>`;
-
-    const linkHtml = r.link
-      ? `<div class="link-line"><input value="${r.link}" readonly id="copyLink"><button class="mini-btn" onclick="copyLink()">复制链接</button></div>`
-      : `<p style="color:#64748b">此资源为任务免费/群内领取，请点击“获取方式”。</p>`;
-
-    showInfo(r.title, `
-      <div class="detail-block">
-        <div><b>分类：</b>${r.category}</div>
-        <div><b>标签：</b>${(r.tags || []).map(t => `#${t}`).join(" ")}</div>
-        <div><b>更新日期：</b>${r.date}</div>
-        <div><b>投稿人：</b>${r.submitter || "瑞腾整理"}</div>
-        <div style="margin-top:6px">${r.desc}</div>
-      </div>
-
-      <div class="detail-block">
-        <b>资源链接 / 获取方式</b>
-        ${linkHtml}
-        <div style="margin-top:8px">
-          <button class="mini-btn" onclick="openResource('${r.id}')">立即获取</button>
-        </div>
-      </div>
-
-      <div class="detail-block">
-        <b>原作者信息</b>
-        <div class="author-box" style="margin-top:8px">
-          <div class="author-info">
-            <div><b>原作者：</b>${r.authorName || "未标注"}</div>
-            <div><b>来源：</b>${r.authorSource || "未提供"}</div>
-            <div><b>联系方式：</b>${r.authorContact || "未提供"}</div>
-            <div style="margin-top:6px;color:#64748b;font-size:12.5px">${r.authorTipText || "赞赏完全自愿，本站不经手资金。"}</div>
-          </div>
-          <div>
-            ${tipHtml}
-          </div>
-        </div>
-      </div>
-
-      <div class="warn-box">⚠️ 若网盘内出现额外收费、陌生外跳或非原作者收款码，请勿点击付款，谨防上当受骗。</div>
-    `);
-  }
-
-  function copyLink(){
-    const input = document.getElementById("copyLink");
-    if(!input) return;
-    input.select();
-    navigator.clipboard?.writeText(input.value);
-    alert("链接已复制");
-  }
-
-  function quickCat(cat){
-    curCat = cat;
-    renderCategories();
-    renderCards();
-    document.getElementById("projects").scrollIntoView({behavior:"smooth"});
-  }
-
-  function wechatBlock(){
-    const qr = CONFIG.wechatQr
-      ? `<img src="${CONFIG.wechatQr}" alt="瑞腾企业微信二维码" style="width:190px;height:190px;object-fit:contain;display:block;margin:14px auto;border-radius:14px;border:1px solid #dbeafe">`
-      : `<div class="tip-placeholder" style="width:190px;height:190px;margin:14px auto">这里放瑞腾企业微信二维码<br>（代码顶部 CONFIG.wechatQr 填 ./文件名）</div>`;
-    return `${qr}<p style="text-align:center">${CONFIG.wechatTip}</p>`;
-  }
-
-  function openWechat(){
-    showInfo("加瑞腾企业微信 · 进专属群", `
-      <p>添加下方瑞腾客服企业微信，备注“资源 / 投稿”，拉你进每日更新专属群，领取任务免费资源与原创项目说明。</p>
-      ${wechatBlock()}
-    `);
-  }
-
-  function openSubmit(){
-    const template = `【瑞腾资源库投稿】
-资源标题：
-所属分类（15选1）：${CATEGORIES.join(" / ")}
-标签：
-资源简介：
-网盘链接：
-原作者昵称：
-来源网站/平台：
-原作者联系方式（可选）：
-原作者赞赏码图片（可选）：
-投稿人昵称：`;
-
-    showInfo("投稿资源 · 规范与说明", `
-      <p>欢迎投稿优质、合规资源。审核通过后会发布到对应分类与每日更新板块，并标注投稿人、原作者与来源。</p>
-      <ul>
-        <li>不得包含盗版侵权、破解、违法违规内容。</li>
-        <li>如展示原作者赞赏码，须确保已获原作者同意，赞赏完全自愿，本站不经手资金、不担保交易。</li>
-        <li>投稿即表示你有权分享该资源或已获授权，版权责任由投稿人承担。</li>
-      </ul>
-      <div class="detail-block">
-        <b>投稿模板（复制后发给企微或邮箱）</b>
-        <textarea id="submitTemplate" style="width:100%;height:150px;margin-top:8px;border:1px solid #dbeafe;border-radius:10px;padding:10px;font-size:12.5px">${template}</textarea>
-        <div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap">
-          <button class="mini-btn" onclick="copyTemplate()">复制投稿模板</button>
-          <button class="mini-btn" onclick="openWechat()">发给瑞腾企微</button>
-          ${CONFIG.submitFormUrl ? `<a class="mini-btn" style="text-decoration:none" href="${CONFIG.submitFormUrl}" target="_blank">打开投稿表单</a>` : ""}
-          ${CONFIG.submitEmail ? `<a class="mini-btn ghost" style="text-decoration:none" href="mailto:${CONFIG.submitEmail}">发邮件投稿</a>` : ""}
-        </div>
-      </div>
-      <p style="color:#64748b">说明：纯静态网站不能直接把表单写入页面，需要你通过企微/表单/邮箱收集后，审核后把资源加到数据文件里。</p>
-    `);
-  }
-
-  function copyTemplate(){
-    const el = document.getElementById("submitTemplate");
-    if(!el) return;
-    el.select();
-    navigator.clipboard?.writeText(el.value);
-    alert("投稿模板已复制");
-  }
-
-  function showInfo(title, html){
-    document.getElementById("infoTitle").innerText = title;
-    document.getElementById("infoBody").innerHTML = html;
-    document.getElementById("infoModal").classList.add("show");
-  }
-  function closeInfo(){
-    document.getElementById("infoModal").classList.remove("show");
-  }
-
-  /* 公告 24 小时逻辑 */
-  const NOTICE_KEY = "ruiteng_notice_hide_until";
-  function openNotice(){ document.getElementById("noticeModal").classList.add("show"); }
-  function closeNotice(){ document.getElementById("noticeModal").classList.remove("show"); }
-  function hideNotice24h(){
-    localStorage.setItem(NOTICE_KEY, String(Date.now() + 24*60*60*1000));
-    closeNotice();
-  }
-  function checkNotice(){
-    const until = Number(localStorage.getItem(NOTICE_KEY) || 0);
-    if(Date.now() > until) openNotice();
-  }
-
-  searchInput.addEventListener("input", e => {
-    keyword = e.target.value.trim().toLowerCase();
-    renderCards();
-  });
-
-  renderCategories();
-  renderCards();
-  renderDaily();
-  checkNotice();
-</script>
+<script src="./data.js"></script>
+<script src="./app.js"></script>
 </body>
 </html>
